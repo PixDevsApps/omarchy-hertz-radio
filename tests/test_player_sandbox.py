@@ -9,7 +9,8 @@ on all interfaces must receive no request at all. A control run with plain
 (unsandboxed) mpv shows the same server *is* reachable, so the test can detect
 a leak. A public stream must still play.
 
-Needs mpv, bubblewrap, internet access and httpbin.org; skipped otherwise.
+Needs mpv, bubblewrap, internet access, httpbin.org and httpbin.dev; skipped
+otherwise.
 Run from the repository root:  python3 -m unittest tests.test_player_sandbox -v
 """
 
@@ -74,6 +75,7 @@ def ipc(sock_path, *command):
 
 @unittest.skipUnless(shutil.which("mpv") and shutil.which("bwrap"), "needs mpv and bubblewrap")
 @unittest.skipUnless(reachable("https://httpbin.org/status/200"), "needs internet access and httpbin.org")
+@unittest.skipUnless(reachable("https://httpbin.dev/status/200"), "needs internet access and httpbin.dev")
 class PlayerSandboxTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -122,7 +124,8 @@ class PlayerSandboxTest(unittest.TestCase):
         urls = {
             "direct loopback": f"{local}/direct",
             "localhost name": f"http://localhost:{p}/localhost",
-            "redirect to loopback": "https://httpbin.org/redirect-to?url="
+            # httpbin.org refuses redirects to internal addresses (403).
+            "redirect to loopback": "https://httpbin.dev/redirect-to?url="
                                     + urllib.parse.quote(f"{local}/redirect", safe=""),
             "m3u entry": f"https://httpbin.org/base64/{m3u}",
             "hls segment": f"https://httpbin.org/base64/{hls}",

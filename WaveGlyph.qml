@@ -1,5 +1,5 @@
 import QtQuick
-import qs.Commons
+import qs.Commons as Commons
 
 // Five rounded bars, like a slice of a waveform. Static when idle; when
 // `playing` the bars breathe gently. Scales from the 16 px bar icon to the
@@ -7,7 +7,7 @@ import qs.Commons
 Item {
   id: root
 
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
   property bool playing: false
   property bool dim: false
   property int bars: 5

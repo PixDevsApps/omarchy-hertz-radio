@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import "Model.js" as Model
 
 // Station logo drawn in the active theme's colours: a rounded "paper" tile
@@ -11,8 +12,8 @@ Item {
 
   property string source: ""
   property string name: ""
-  property color ink: Color.foreground
-  property color paper: Color.background
+  property color ink: Commons.Color.foreground
+  property color paper: Commons.Color.background
   property real radius: Style.cornerRadius
   property real inset: Math.round(width * 0.08)
   property bool tinted: true

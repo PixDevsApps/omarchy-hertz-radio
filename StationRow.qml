@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 import "Model.js" as Model
 
 // One station in the browser list: tinted logo, name, a quiet subtitle and a
@@ -15,9 +16,9 @@ Item {
   property bool favorite: false
   property bool hasCursor: false
   property bool hideCountry: false    // the list is already filtered to one country
-  property color foreground: Color.foreground
-  property color accent: Color.accent
-  property color paper: Color.background
+  property color foreground: Commons.Color.foreground
+  property color accent: Commons.Color.accent
+  property color paper: Commons.Color.background
   property string fontFamily: Style.font.family
 
   signal activated()

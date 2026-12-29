@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Io
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 import "Model.js" as Model
 
 // Hertz Radio: bar icon + popup player with an expandable station browser.
@@ -50,11 +51,11 @@ Panel {
   property bool browsing: false
   property bool volumeDragging: false
 
-  readonly property color fg: bar ? bar.foreground : Color.foreground
-  readonly property color accent: Color.accent
+  readonly property color fg: bar ? bar.foreground : Commons.Color.foreground
+  readonly property color accent: Commons.Color.accent
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
   readonly property color surface: {
-    var c = Color.popups.background
+    var c = Commons.Color.popups.background
     return Qt.rgba(c.r, c.g, c.b, 1)
   }
   // Artwork "paper": a step off the panel surface, toward the foreground.
@@ -338,7 +339,7 @@ Panel {
     }
     iconComponent: Component {
       WaveGlyph {
-        foreground: root.bar ? root.bar.barForeground : Color.foreground
+        foreground: root.bar ? root.bar.barForeground : Commons.Color.foreground
         playing: root.live
       }
     }
@@ -499,7 +500,7 @@ Panel {
                 if (root.playing) return "Live"
                 return root.paused ? "Paused · stream disconnected" : "Off"
               }
-              color: root.playError ? Color.urgent : Qt.darker(root.fg, root.nowTitle ? 1.1 : 1.35)
+              color: root.playError ? Commons.Color.urgent : Qt.darker(root.fg, root.nowTitle ? 1.1 : 1.35)
               font.family: root.fontFamily
               font.pixelSize: Style.font.body
               maximumLineCount: 2
@@ -517,7 +518,7 @@ Panel {
                 width: Math.max(5, Style.space(6))
                 height: width
                 radius: width / 2
-                color: root.playing ? (root.playError ? Color.urgent : root.accent) : Util.alpha(root.fg, 0.25)
+                color: root.playing ? (root.playError ? Commons.Color.urgent : root.accent) : Util.alpha(root.fg, 0.25)
                 SequentialAnimation on opacity {
                   running: root.buffering
                   loops: Animation.Infinite
@@ -951,7 +952,7 @@ Panel {
                     if (root.country) return "No " + (root.genre === "All" ? "" : root.genre + " ") + "stations in " + root.countryLabel
                     return "No stations found"
                   }
-                  color: root.listError ? Color.urgent : Qt.darker(root.fg, 1.45)
+                  color: root.listError ? Commons.Color.urgent : Qt.darker(root.fg, 1.45)
                   font.family: root.fontFamily
                   font.pixelSize: Style.font.caption
                 }

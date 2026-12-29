@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.3 — 2026-12-29
+
+- **Omarchy 4.5 / 4.6+ compatibility.** Qt 6.12 adds its own `QtQuick.Color`
+  type, which shadows the shell's `Color`. Theme colours are now read through
+  `Commons.Color`.
+- The sandbox test for redirects to loopback uses httpbin.dev, because
+  httpbin.org now refuses to redirect to internal addresses.
+
 ## 1.2.2 — 2026-09-28
 
 - The logo decoder's output is bounded while it is read, not after: at most
